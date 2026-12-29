@@ -5,7 +5,7 @@
   "type": "module",
   "main": "index.js",
   "types": "index.d.ts",
-  "files": ["index.js", "index.d.ts", "wasm_exec.js", "marklessx.wasm"],
+  "files": ["index.js", "index.d.ts", "wasm_exec.js", "marklessx.wasm", "LICENSE-go.txt"],
   "sideEffects": ["./index.js", "./wasm_exec.js"],
   "engines": { "node": ">=20" },
   "keywords": ["metadata", "exif", "c2pa", "content-credentials", "privacy", "ai", "unicode", "sanitize", "wasm"],
