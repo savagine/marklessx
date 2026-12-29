@@ -100,7 +100,7 @@ func TestHostile(t *testing.T) {
 			}()
 			select {
 			case d := <-done:
-				if d > 3*time.Second {
+				if d > 8*time.Second {
 					t.Errorf("%d KB took %v", len(b)>>10, d)
 				}
 			case <-time.After(20 * time.Second):

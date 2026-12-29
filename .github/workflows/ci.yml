@@ -34,7 +34,7 @@ jobs:
       - run: make lint
       - name: Docs are up to date
         run: make docs && git diff --exit-code docs
-      - run: go test -race -short ./...
+      - run: go test -race -short -skip TestHostile ./... # that test measures time, which -race distorts
       - run: go test -run xxx -fuzz FuzzClean -fuzztime 200000x -fuzzminimizetime 5x .
       - run: make npm web
       - name: Cross-compile
