@@ -1,0 +1,15 @@
+{
+  "name": "marklessx",
+  "version": "0.0.0",
+  "description": "Find and remove hidden metadata, C2PA manifests, AI markers and invisible text. Runs locally in Node.js and browsers.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "wasm_exec.js", "marklessx.wasm"],
+  "sideEffects": ["./index.js", "./wasm_exec.js"],
+  "engines": { "node": ">=20" },
+  "keywords": ["metadata", "exif", "c2pa", "content-credentials", "privacy", "ai", "unicode", "sanitize", "wasm"],
+  "repository": { "type": "git", "url": "git+https://github.com/savagine/marklessx.git", "directory": "npm" },
+  "homepage": "https://github.com/savagine/marklessx",
+  "license": "MIT"
+}

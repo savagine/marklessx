@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version: stable }
+      - run: go vet ./...
+      - run: go test ./...
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version: stable }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: lts/* }
+      - run: make lint
+      - name: Docs are up to date
+        run: make docs && git diff --exit-code docs
+      - run: go test -race -short ./...
+      - run: go test -run xxx -fuzz FuzzClean -fuzztime 200000x -fuzzminimizetime 5x .
+      - run: make npm web
+      - name: Cross-compile
+        run: make release
+        env: { TARGETS: "linux/386 linux/arm64 windows/arm64 darwin/arm64 freebsd/amd64" }
+      - name: The action works on this repository
+        run: |
+          make build
+          MARKLESSX_BIN=$PWD/marklessx INPUT_PATHS=. INPUT_FAIL_ON=medium INPUT_ARGS= INPUT_SARIF=marklessx.sarif bash scripts/action.sh
+  minimum-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version-file: go.mod }
+      - run: go build ./... && go test -short ./...
+        env: { GOTOOLCHAIN: local }

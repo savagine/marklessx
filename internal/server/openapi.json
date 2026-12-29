@@ -1,0 +1,585 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "MarklessX API",
+  "version": "1",
+  "description": "Local API to inspect and clean files. Start it with `marklessx serve`.",
+  "license": {
+   "name": "MIT",
+   "identifier": "MIT"
+  }
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8017"
+  }
+ ],
+ "security": [
+  {},
+  {
+   "token": []
+  }
+ ],
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "summary": "Status, version and limits",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/formats": {
+   "get": {
+    "summary": "Supported formats",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/rules": {
+   "get": {
+    "summary": "Every kind of finding",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/inspect": {
+   "post": {
+    "summary": "List the marks in a file",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "description": "File name. Helps to recognise text formats.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "deep",
+      "in": "query",
+      "description": "Look for known watermarks in the pixels (PNG, JPEG and GIF).",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "strict",
+      "in": "query",
+      "description": "Also remove colour profiles, reviewer names and private-use characters.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "typography",
+      "in": "query",
+      "description": "Turn smart quotes and dashes into ASCII.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "keep",
+      "in": "query",
+      "description": "Comma-separated data to leave alone: c2pa, icc, orientation, tags.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      },
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Report",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Report"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/clean": {
+   "post": {
+    "summary": "Return a clean copy of a file",
+    "description": "Answers with the file, or with JSON (report plus base64 data) when Accept asks for application/json.",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "description": "File name. Helps to recognise text formats.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "deep",
+      "in": "query",
+      "description": "Look for known watermarks in the pixels (PNG, JPEG and GIF).",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "strict",
+      "in": "query",
+      "description": "Also remove colour profiles, reviewer names and private-use characters.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "typography",
+      "in": "query",
+      "description": "Turn smart quotes and dashes into ASCII.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "keep",
+      "in": "query",
+      "description": "Comma-separated data to leave alone: c2pa, icc, orientation, tags.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "disclose",
+      "in": "query",
+      "description": "Write a minimal AI disclosure into images.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ai",
+        "composite"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      },
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Clean file",
+      "headers": {
+       "X-MarklessX-Changed": {
+        "schema": {
+         "type": "boolean"
+        }
+       },
+       "X-MarklessX-Verified": {
+        "schema": {
+         "type": "boolean"
+        }
+       },
+       "X-MarklessX-Findings": {
+        "schema": {
+         "type": "integer"
+        }
+       }
+      },
+      "content": {
+       "application/octet-stream": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "report": {
+           "$ref": "#/components/schemas/CleanReport"
+          },
+          "data": {
+           "type": "string",
+           "contentEncoding": "base64"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "token": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    }
+   },
+   "Finding": {
+    "type": "object",
+    "required": [
+     "rule",
+     "category",
+     "severity",
+     "action"
+    ],
+    "properties": {
+     "rule": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "info",
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "action": {
+      "type": "string",
+      "enum": [
+       "remove",
+       "rewrite",
+       "keep",
+       "detect"
+      ]
+     },
+     "where": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string",
+      "description": "Taken from the file. Untrusted."
+     },
+     "tool": {
+      "type": "string"
+     },
+     "offset": {
+      "type": "integer"
+     },
+     "bytes": {
+      "type": "integer"
+     },
+     "line": {
+      "type": "integer"
+     },
+     "column": {
+      "type": "integer"
+     },
+     "count": {
+      "type": "integer"
+     }
+    }
+   },
+   "Report": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string"
+     },
+     "mime": {
+      "type": "string"
+     },
+     "size": {
+      "type": "integer"
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      }
+     },
+     "origin": {
+      "type": "object",
+      "properties": {
+       "ai": {
+        "type": "string",
+        "enum": [
+         "declared",
+         "indicated",
+         "none"
+        ]
+       },
+       "tools": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "c2pa": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       }
+      }
+     },
+     "warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "CleanReport": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string"
+     },
+     "mime": {
+      "type": "string"
+     },
+     "size": {
+      "type": "integer"
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      }
+     },
+     "origin": {
+      "type": "object",
+      "properties": {
+       "ai": {
+        "type": "string",
+        "enum": [
+         "declared",
+         "indicated",
+         "none"
+        ]
+       },
+       "tools": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "c2pa": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       }
+      }
+     },
+     "warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "changed": {
+      "type": "boolean"
+     },
+     "verified": {
+      "type": "boolean",
+      "description": "A second inspection of the output found nothing left to remove."
+     },
+     "out_size": {
+      "type": "integer"
+     },
+     "residual": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      }
+     }
+    }
+   }
+  }
+ }
+}

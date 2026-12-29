@@ -1,0 +1,7 @@
+name: Idea
+description: A new format, mark or way of using MarklessX
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What you need, description: For a new mark, link to its specification or describe where it is stored. }
+    validations: { required: true }

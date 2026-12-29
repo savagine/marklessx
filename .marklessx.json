@@ -1,0 +1,3 @@
+{
+  "exclude": ["testdata", "dist", "**/*_test.go", "scripts/testdata.sh", "internal/webui/static"]
+}

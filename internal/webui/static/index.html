@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarklessX</title>
+<meta name="description" content="See and remove hidden data in photos, video, audio, documents and text.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="landing.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3L16 12l4.5 4"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l7 3v5.500c0 4.500-3 7.700-7 9.500-4-1.800-7-5-7-9.500V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 3l18 18M10.600 6.200A9.700 9.700 0 0 1 12 6c5.500 0 9 6 9 6a17 17 0 0 1-2.600 3.200M6.500 7.700A16.500 16.500 0 0 0 3 12s3.500 6 9 6a9 9 0 0 0 4-.950M10 10a2.900 2.900 0 0 0 4 4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><path d="M8 7V4.500A1.500 1.500 0 0 1 9.500 3h6L20 7.500v8a1.500 1.500 0 0 1-1.500 1.500H16"/><path d="M4 8.500A1.500 1.500 0 0 1 5.500 7h9A1.500 1.500 0 0 1 16 8.500v11a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 4 19.500zM7.500 12h5M7.500 16h3.500"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.500 5v14M16.500 5v14M3 9.700h4.500M3 14.300h4.500M16.500 9.700H21M16.500 14.300H21"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12V5A1.500 1.500 0 0 1 5 3.500h7l8.500 8.500-8.500 8.500z"/><circle cx="8" cy="8" r="1.300"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 4.500v15M15 8.500v7M19 11v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4L2.800 19.500h18.400zM12 10v4.500M12 17v.100"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.500A1.500 1.500 0 0 0 14.500 4h-9A1.500 1.500 0 0 0 4 5.500v9A1.500 1.500 0 0 0 5.500 16H8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M4 12h16"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.700"/><circle cx="6" cy="17" r="2.700"/><path d="M8.300 8.500L20 17M8.300 15.500L20 7"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.160 19.490c.500.090.680-.220.680-.480v-1.700c-2.780.600-3.370-1.340-3.370-1.340-.450-1.160-1.110-1.470-1.110-1.470-.910-.620.070-.600.070-.600 1 .070 1.530 1.030 1.530 1.030.890 1.530 2.340 1.090 2.910.830.090-.650.350-1.090.630-1.340-2.220-.250-4.550-1.110-4.550-4.940 0-1.090.390-1.980 1.030-2.680-.100-.250-.450-1.270.100-2.650 0 0 .840-.270 2.750 1.020a9.600 9.600 0 0 1 5 0c1.910-1.290 2.750-1.020 2.750-1.020.550 1.380.200 2.400.100 2.650.640.700 1.030 1.590 1.030 2.680 0 3.840-2.340 4.680-4.570 4.930.360.310.680.920.680 1.850v2.750c0 .270.180.580.690.480A10 10 0 0 0 12 2z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34"><span>Markless<b>X</b></span></a>
+    <div class="tabs" role="tablist" aria-label="MarklessX">
+      <button role="tab" id="tab-files" aria-controls="files" aria-selected="true"><svg class="i"><use href="#i-image"/></svg><span data-t="files"></span></button>
+      <button role="tab" id="tab-text" aria-controls="text" aria-selected="false" tabindex="-1"><svg class="i"><use href="#i-text"/></svg><span data-t="text"></span></button>
+    </div>
+    <nav class="links"><a href="#finds" data-t="navFinds"></a><a href="#how" data-t="navHow"></a><a href="#use" data-t="navUse"></a></nav>
+    <span class="status" id="status"><i></i><span id="statusText">…</span></span>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+    </div>
+    <a class="gh" href="https://github.com/savagine/marklessx" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section id="files" role="tabpanel" aria-labelledby="tab-files">
+  <div class="hero" id="hero">
+    <canvas id="ghosts" aria-hidden="true"></canvas>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="copy">
+        <p class="pill"><svg class="i"><use href="#i-seal"/></svg><span id="promise"></span></p>
+        <h1 id="title"></h1>
+        <p class="lead" data-t="lead"></p>
+        <div class="cta">
+          <button id="choose" type="button" class="btn big"><svg class="i"><use href="#i-up"/></svg><span data-t="choose"></span></button>
+          <button id="sample" type="button" class="btn ghost big"><svg class="i"><use href="#i-spark"/></svg><span data-t="sample"></span></button>
+        </div>
+        <ul class="ticks"><li data-t="tick1"></li><li data-t="tick2"></li><li data-t="tick3"></li></ul>
+      </div>
+      <div class="scanner">
+        <div class="winbar"><span class="dots"><i></i><i></i><i></i></span><span class="wintitle" data-t="scanner"></span><span class="live"><i></i><span data-t="ready"></span></span></div>
+        <label id="drop" class="drop">
+          <input id="pick" type="file" multiple>
+          <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="ray" aria-hidden="true"></span>
+          <span class="stack" aria-hidden="true"><span><svg class="i"><use href="#i-film"/></svg></span><span><svg class="i"><use href="#i-image"/></svg></span><span><svg class="i"><use href="#i-pages"/></svg></span></span>
+          <strong data-t="drop"></strong>
+          <span class="kinds" data-t="kinds"></span>
+          <span class="keys"><kbd>Ctrl</kbd><kbd>V</kbd> <span data-t="paste2"></span></span>
+        </label>
+        <div class="opts"><p data-t="options"></p><div id="checks"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap results" id="results" hidden>
+    <p id="insecure" class="note" hidden data-t="insecure"></p>
+    <dl class="tally" id="tally"></dl>
+    <div class="bar">
+      <h2 id="count" role="status"></h2>
+      <button id="clear" type="button" class="btn ghost"><svg class="i"><use href="#i-x"/></svg><span data-t="clear"></span></button>
+      <button id="more" type="button" class="btn ghost"><svg class="i"><use href="#i-up"/></svg><span data-t="addMore"></span></button>
+      <button id="all" type="button" class="btn"><svg class="i"><use href="#i-down"/></svg><span data-t="saveAll"></span></button>
+    </div>
+    <ol id="list"></ol>
+  </div>
+
+  <div id="landing">
+    <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+    <div class="wrap section" id="demo">
+      <div class="head"><p class="eyebrow"><svg class="i"><use href="#i-scan"/></svg><span data-t="demoEye"></span></p><h2 data-t="demoTitle"></h2><p data-t="demoText"></p></div>
+      <div class="compare" id="compare">
+        <img src="sample.jpg" alt="" width="1200" height="800" loading="lazy">
+        <div class="before" aria-hidden="true">
+          <span class="flag f1"><svg class="i"><use href="#i-pin"/></svg><b data-t="d1"></b>43.20278 N, 4.81861 W</span>
+          <span class="flag f2"><svg class="i"><use href="#i-chip"/></svg><b data-t="d2"></b>AX-0042-7719</span>
+          <span class="flag f3"><svg class="i"><use href="#i-user"/></svg><b data-t="d3"></b>Alex Example</span>
+          <span class="flag f4"><svg class="i"><use href="#i-spark"/></svg><b data-t="d4"></b>“add a brighter moon above the ridge”</span>
+          <span class="flag f5"><svg class="i"><use href="#i-tag"/></svg><b data-t="d5"></b>2026-11-14 22:47</span>
+        </div>
+        <span class="side left" data-t="before"></span><span class="side right" data-t="after"></span>
+        <span class="handle" aria-hidden="true"><i></i></span>
+        <input id="slide" type="range" min="0" max="100" value="62" data-label="slide">
+      </div>
+    </div>
+
+    <div class="wrap section" id="finds">
+      <div class="head"><p class="eyebrow"><svg class="i"><use href="#i-eye"/></svg><span data-t="findsEye"></span></p><h2 data-t="findsTitle"></h2><p data-t="findsText"></p></div>
+      <div class="bento" id="bento">
+        <article class="cell wide">
+          <div class="scene map" aria-hidden="true"><svg viewBox="0 0 520 210" preserveAspectRatio="xMidYMid slice"><g class="st"><path d="M-10 58C90 40 150 92 250 74s190-52 290-22M-10 152c110-32 200 26 300-6s150-40 240-18M78-10c18 70-22 130 10 230M206-10c-14 80 34 140 8 230M352-10c26 66-18 150 14 230M452-10c-10 90 22 130 4 230"/><path class="thin" d="M-10 104h540M140-10v230M282-10v230M412-10v230M-10 30h540M-10 184h540"/><path class="route" d="M78 196c4-40 12-72 60-80s60-26 72-42 60-10 82-2 44 20 60 26"/></g><g class="here"><circle class="ring" cx="352" cy="98" r="12"/><circle class="ring r2" cx="352" cy="98" r="12"/><circle cx="352" cy="98" r="5.500"/></g></svg><code id="coord">43.20278 N  4.81861 W</code></div>
+          <span class="tile"><svg class="i"><use href="#i-pin"/></svg></span><h3 data-t="f1"></h3><p data-t="f1t"></p>
+        </article>
+        <article class="cell">
+          <div class="scene chain" aria-hidden="true"><span><svg class="i"><use href="#i-image"/></svg></span><i></i><span><svg class="i"><use href="#i-spark"/></svg></span><i></i><span class="ok"><svg class="i"><use href="#i-seal"/></svg></span></div>
+          <span class="tile"><svg class="i"><use href="#i-seal"/></svg></span><h3 data-t="f2"></h3><p data-t="f2t"></p>
+        </article>
+        <article class="cell">
+          <div class="scene secret" aria-hidden="true"><p id="secret"></p></div>
+          <span class="tile"><svg class="i"><use href="#i-eye"/></svg></span><h3 data-t="f3"></h3><p data-t="f3t"></p>
+        </article>
+        <article class="cell">
+          <div class="scene paper" aria-hidden="true"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i class="cut"></i><i></i><i class="cut s"></i></div></div>
+          <span class="tile"><svg class="i"><use href="#i-pages"/></svg></span><h3 data-t="f4"></h3><p data-t="f4t"></p>
+        </article>
+        <article class="cell">
+          <div class="scene reel" aria-hidden="true"><div class="frames"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="track" id="track"></div><span class="head-line"></span></div>
+          <span class="tile"><svg class="i"><use href="#i-film"/></svg></span><h3 data-t="f5"></h3><p data-t="f5t"></p>
+        </article>
+        <article class="cell wide">
+          <div class="scene serial" aria-hidden="true"><div class="codebar" id="codebar"></div><code id="serial">SN AX-0042-7719</code></div>
+          <span class="tile"><svg class="i"><use href="#i-chip"/></svg></span><h3 data-t="f6"></h3><p data-t="f6t"></p>
+        </article>
+      </div>
+    </div>
+
+    <div class="wrap section" id="how">
+      <div class="head center"><p class="eyebrow"><svg class="i"><use href="#i-cut"/></svg><span data-t="howEye"></span></p><h2 data-t="howTitle"></h2><p data-t="howText"></p></div>
+      <ol class="steps">
+        <li><span class="tile"><svg class="i"><use href="#i-scan"/></svg></span><h3 data-t="s1"></h3><p data-t="s1t"></p></li>
+        <li><span class="tile"><svg class="i"><use href="#i-cut"/></svg></span><h3 data-t="s2"></h3><p data-t="s2t"></p></li>
+        <li><span class="tile"><svg class="i"><use href="#i-check"/></svg></span><h3 data-t="s3"></h3><p data-t="s3t"></p></li>
+      </ol>
+      <dl class="facts">
+        <div><dd>23</dd><dt data-t="m1"></dt></div><div><dd>0</dd><dt data-t="m2"></dt></div><div><dd>13<small>MB</small></dd><dt data-t="m3"></dt></div><div><dd>18</dd><dt data-t="m4"></dt></div>
+      </dl>
+    </div>
+
+    <div class="wrap section use" id="use">
+      <div class="head"><p class="eyebrow"><svg class="i"><use href="#i-chip"/></svg><span data-t="useEye"></span></p><h2 data-t="useTitle"></h2><p data-t="useText"></p>
+        <div class="limits"><span class="tile"><svg class="i"><use href="#i-warn"/></svg></span><div><h3 data-t="limTitle"></h3><p data-t="limText"></p></div></div>
+      </div>
+      <div class="term">
+        <div class="winbar"><span class="dots"><i></i><i></i><i></i></span><div class="termtabs" id="termtabs" role="tablist"></div><button type="button" id="termcopy" class="iconbtn"><svg class="i"><use href="#i-copy"/></svg></button></div>
+        <pre id="termbody"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="text" role="tabpanel" aria-labelledby="tab-text" hidden>
+  <div class="hero slim">
+    <div class="wrap">
+      <p class="pill"><svg class="i"><use href="#i-eye"/></svg><span data-t="textEye"></span></p>
+      <h1 data-t="textTitle"></h1>
+      <p class="lead" data-t="textLead"></p>
+    </div>
+  </div>
+  <div class="wrap duo">
+    <div class="pane">
+      <div class="panehead"><label for="input" data-t="paste"></label><button id="tsample" type="button" class="mini"><svg class="i"><use href="#i-spark"/></svg><span data-t="tryIt"></span></button></div>
+      <textarea id="input" spellcheck="false" autocomplete="off"></textarea>
+      <div class="panefoot"><span id="chars"></span><label class="switch"><input id="typo" type="checkbox"><i></i><span data-t="typography"></span></label></div>
+    </div>
+    <div class="pane" aria-live="polite">
+      <div class="panehead"><span data-t="revealed"></span><div class="seg" role="group"><button type="button" id="v-reveal" aria-pressed="true" data-t="vReveal"></button><button type="button" id="v-clean" aria-pressed="false" data-t="vClean"></button></div></div>
+      <div id="empty" class="empty"><svg class="i"><use href="#i-eye"/></svg><p data-t="empty"></p></div>
+      <div id="textout" hidden>
+        <pre id="reveal"></pre>
+        <div class="panefoot"><span id="verdict" class="state"></span><button id="copy" type="button" class="btn"><svg class="i"><use href="#i-copy"/></svg><span data-t="copy"></span></button></div>
+        <ul id="textfind" class="finds"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <canvas id="mark" role="img" aria-label="MarklessX"></canvas>
+  <div class="join" aria-hidden="true"><i></i><img src="icon.svg" alt="" width="40" height="40"><i></i></div>
+  <div class="wrap foot">
+    <div><a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30"><span>Markless<b>X</b></span></a><p data-t="about"></p></div>
+    <div><h3 data-t="ft1"></h3><a href="#files" data-go="files" data-t="files"></a><a href="#text" data-go="text" data-t="text"></a><a href="#use" data-t="navUse"></a></div>
+    <div><h3 data-t="ft2"></h3><a href="https://github.com/savagine/marklessx/blob/main/docs/usage.md" data-t="fUsage"></a><a href="https://github.com/savagine/marklessx/blob/main/docs/formats.md" data-t="fFormats"></a><a href="https://github.com/savagine/marklessx/blob/main/docs/api.md">API</a></div>
+    <div><h3 data-t="ft3"></h3><a href="https://github.com/savagine/marklessx">GitHub</a><a href="https://github.com/savagine/marklessx/issues" data-t="fIssues"></a><a href="https://github.com/savagine/marklessx/blob/main/SECURITY.md" data-t="fSecurity"></a></div>
+  </div>
+  <div class="wrap legal"><span data-t="limits"></span><span id="engine"></span></div>
+</footer>
+
+<dialog id="auth">
+  <form method="dialog">
+    <span class="tile"><svg class="i"><use href="#i-seal"/></svg></span>
+    <h2 data-t="authTitle"></h2><p data-t="authText"></p>
+    <label for="token" data-t="authLabel"></label>
+    <input id="token" type="password" autocomplete="current-password" required>
+    <p id="authbad" class="bad" hidden data-t="authBad"></p>
+    <button class="btn"><span data-t="enter"></span><svg class="i"><use href="#i-arrow"/></svg></button>
+  </form>
+</dialog>
+<dialog id="keep">
+  <form method="dialog">
+    <img id="keepimg" alt="">
+    <h2 data-t="keepTitle"></h2>
+    <p id="keepname"></p>
+    <p id="keephold" class="hold" data-t="keepHold"></p>
+    <button id="keepshare" type="button" class="btn"><svg class="i"><use href="#i-up"/></svg><span data-t="keepShare"></span></button>
+    <button id="keeplink" type="button" class="btn ghost"><svg class="i"><use href="#i-down"/></svg><span data-t="keepLink"></span></button>
+    <button class="btn ghost"><span data-t="close"></span></button>
+  </form>
+</dialog>
+<noscript>MarklessX needs JavaScript.</noscript>
+</body>
+</html>

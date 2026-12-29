@@ -1,0 +1,35 @@
+name: MarklessX
+description: Fail the build when files carry private metadata, AI markers or hidden text.
+author: savagine
+branding:
+  icon: shield
+  color: green
+inputs:
+  paths:
+    description: Files and folders to check, one per line.
+    default: "."
+  fail-on:
+    description: "Lowest severity that fails the job: info, low, medium, high, or never."
+    default: medium
+  args:
+    description: Extra options for "marklessx check", one per line.
+    default: ""
+  sarif:
+    description: Also write a SARIF report to this file.
+    default: ""
+  version:
+    description: Release to use, such as v0.1.0. Defaults to the version of this action, or the latest release.
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_SARIF: ${{ inputs.sarif }}
+        INPUT_VERSION: ${{ inputs.version }}
+        ACTION_REF: ${{ github.action_ref }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: bash "$ACTION_DIR/scripts/action.sh"

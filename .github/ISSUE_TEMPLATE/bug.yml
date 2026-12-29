@@ -1,0 +1,12 @@
+name: Bug
+description: Something is missed, removed by mistake, or damaged
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: What you ran, what you expected and what you got. }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Report, description: "Output of `marklessx inspect --json <file>`. Remove private details first.", render: json }
+  - type: input
+    attributes: { label: Version, description: "Output of `marklessx version`" }
+    validations: { required: true }

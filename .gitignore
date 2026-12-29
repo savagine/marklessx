@@ -1,0 +1,8 @@
+/dist/
+/marklessx
+/marklessx.exe
+/main
+*.test
+*.out
+*.prof
+.DS_Store

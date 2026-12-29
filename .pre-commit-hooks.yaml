@@ -1,0 +1,12 @@
+- id: marklessx
+  name: MarklessX
+  description: Block files with private metadata, AI markers or hidden text.
+  entry: marklessx check
+  language: golang
+  types: [file]
+- id: marklessx-clean
+  name: MarklessX (clean)
+  description: Clean files in place. The commit stops so you can review and stage them.
+  entry: marklessx clean -i -q
+  language: golang
+  types: [file]
